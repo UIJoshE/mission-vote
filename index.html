@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University of Idaho — Financial Aid Mission Statement Vote</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --vandal-gold: #B5A36A;
+    --vandal-gold-dark: #9A8B57;
+    --vandal-gold-light: #F5F1E6;
+    --vandal-black: #000000;
+    --vandal-silver: #A7A9AC;
+    --vandal-silver-light: #E8E8E9;
+    --white: #FFFFFF;
+    --ink: #1A1A1A;
+    --ink-light: #4A4A4A;
+    --ink-faint: #888888;
+    --surface: #FAFAF7;
+    --card: #FFFFFF;
+    --border: #E0DED6;
+    --success: #5C7A3D;
+    --success-bg: #F0F4EA;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .brand-bar {
+    background: var(--vandal-black);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .brand-bar-text {
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .brand-bar-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--vandal-gold);
+    opacity: 0.6;
+  }
+
+  .brand-bar-dept {
+    color: var(--vandal-gold);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .gold-line {
+    height: 3px;
+    background: linear-gradient(90deg, var(--vandal-gold), var(--vandal-gold-dark));
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 44px 24px 60px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .header h1 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .header-sub {
+    font-size: 14px;
+    color: var(--ink-faint);
+    letter-spacing: 0.3px;
+  }
+
+  .header-rule {
+    width: 50px;
+    height: 3px;
+    background: var(--vandal-gold);
+    margin: 18px auto 0;
+    border-radius: 2px;
+  }
+
+  .instructions {
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-light);
+    margin-bottom: 36px;
+    animation: fadeDown 0.6s ease 0.1s both;
+  }
+
+  .steps-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 36px;
+    animation: fadeDown 0.6s ease 0.12s both;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 130px;
+  }
+
+  .step-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2.5px solid var(--vandal-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--vandal-gold-dark);
+  }
+
+  .step-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .step-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-light);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .step-arrow {
+    color: var(--vandal-silver);
+    margin: 0 12px;
+    margin-bottom: 30px;
+  }
+
+  .step-arrow svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  @media (max-width: 480px) {
+    .step { width: 100px; }
+    .step-icon { width: 60px; height: 60px; }
+    .step-icon svg { width: 28px; height: 28px; }
+    .step-label { font-size: 14px; }
+    .step-arrow { margin: 0 6px; }
+    .step-arrow svg { width: 22px; height: 22px; }
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .option-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .option-textarea {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px 16px;
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    resize: vertical;
+    min-height: 100px;
+    transition: border-color 0.2s ease;
+    display: none;
+  }
+
+  .option-textarea:focus {
+    outline: none;
+    border-color: var(--vandal-gold);
+  }
+
+  .option-card.selected .option-textarea {
+    display: block;
+  }
+
+  .option-card:nth-child(1) { animation-delay: 0.15s; }
+  .option-card:nth-child(2) { animation-delay: 0.25s; }
+  .option-card:nth-child(3) { animation-delay: 0.35s; }
+  .option-card:nth-child(4) { animation-delay: 0.45s; }
+
+  .option-card:hover {
+    border-color: var(--vandal-gold);
+    box-shadow: 0 2px 12px rgba(181, 163, 106, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .option-card.selected {
+    border-color: var(--vandal-gold);
+    background: var(--vandal-gold-light);
+    box-shadow: 0 2px 16px rgba(181, 163, 106, 0.18);
+  }
+
+  .option-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .radio-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--vandal-silver);
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  .selected .radio-circle {
+    border-color: var(--vandal-gold-dark);
+    border-width: 6px;
+  }
+
+  .option-label {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .option-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-light);
+    padding-left: 32px;
+  }
+
+  .submit-area {
+    text-align: center;
+    animation: fadeUp 0.5s ease 0.45s both;
+  }
+
+  .submit-btn {
+    display: inline-block;
+    padding: 15px 56px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: var(--vandal-silver-light);
+    color: var(--ink-faint);
+    pointer-events: none;
+  }
+
+  .submit-btn.active {
+    background: var(--vandal-black);
+    color: var(--vandal-gold);
+    pointer-events: auto;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .submit-btn.active:hover {
+    background: #222;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+    transform: translateY(-1px);
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 18px 24px;
+    background: var(--success-bg);
+    border: 1px solid #c5d9b4;
+    border-radius: 8px;
+    margin-bottom: 32px;
+    animation: fadeDown 0.4s ease both;
+  }
+
+  .success-msg.visible { display: block; }
+
+  .success-msg p {
+    font-size: 14px;
+    color: var(--success);
+    line-height: 1.5;
+  }
+
+  .success-msg strong { font-weight: 600; }
+
+  .footer {
+    text-align: center;
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.3px;
+    animation: fadeUp 0.5s ease 0.55s both;
+  }
+
+  .footer-vandal {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--vandal-gold-dark);
+    font-weight: 600;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 28px 16px 48px; }
+    .header h1 { font-size: 23px; }
+    .option-card { padding: 18px; }
+    .option-text { padding-left: 0; }
+    .submit-btn { padding: 14px 40px; }
+    .brand-bar { flex-wrap: wrap; gap: 8px; padding: 12px 16px; }
+    .brand-bar-text { font-size: 11px; }
+    .brand-bar-dept { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <svg width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="28" height="28" rx="3" fill="#B5A36A"/>
+    <rect x="8" y="4" width="12" height="3" rx="0.5" fill="#000"/>
+    <rect x="11" y="4" width="6" height="20" rx="0.5" fill="#000"/>
+    <rect x="8" y="21" width="12" height="3" rx="0.5" fill="#000"/>
+  </svg>
+  <span class="brand-bar-text">University of Idaho</span>
+  <div class="brand-bar-divider"></div>
+  <span class="brand-bar-dept">Financial Aid Office</span>
+</div>
+<div class="gold-line"></div>
+
+<div class="container">
+  <div class="header">
+    <h1>Mission Statement Vote</h1>
+    <p class="header-sub">Help us choose the mission that best represents our office</p>
+    <div class="header-rule"></div>
+  </div>
+
+  <div class="steps-row">
+    <!-- Step 1: Pick -->
+    <div class="step">
+      <div class="step-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <span class="step-label">Pick your<br>favorite</span>
+    </div>
+
+    <!-- Arrow -->
+    <div class="step-arrow">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </div>
+
+    <!-- Step 2: Cast Vote button -->
+    <div class="step">
+      <div class="step-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" />
+        </svg>
+      </div>
+      <span class="step-label">Click<br>"Cast Vote"</span>
+    </div>
+
+    <!-- Arrow -->
+    <div class="step-arrow">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </div>
+
+    <!-- Step 3: Outlook opens -->
+    <div class="step">
+      <div class="step-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <span class="step-label">Outlook<br>opens</span>
+    </div>
+
+    <!-- Arrow -->
+    <div class="step-arrow">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </div>
+
+    <!-- Step 4: Hit send -->
+    <div class="step">
+      <div class="step-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+        </svg>
+      </div>
+      <span class="step-label">Hit<br>send</span>
+    </div>
+  </div>
+
+  <div class="success-msg" id="successMsg">
+    <p><strong>Thank you!</strong> Your email client should open with your vote ready to send. Just hit send to complete your vote.</p>
+  </div>
+
+  <div class="options" id="options">
+
+    <div class="option-card" data-id="1" onclick="selectOption(this)">
+      <div class="option-header">
+        <div class="radio-circle"></div>
+        <div class="option-label">Option 1 — Concise &amp; Direct</div>
+      </div>
+      <div class="option-text">
+        The Financial Aid Office ensures access to higher education by providing financial assistance and guidance that enables students to complete their degrees. We deliver accurate financial aid award offers, that are compliant with federal, state, and institutional policies, while being mindful of stewardship, and empowering informed financial decision-making.
+      </div>
+    </div>
+
+    <div class="option-card" data-id="2" onclick="selectOption(this)">
+      <div class="option-header">
+        <div class="radio-circle"></div>
+        <div class="option-label">Option 2 — Balanced &amp; Comprehensive</div>
+      </div>
+      <div class="option-text">
+        The Financial Aid Office ensures access to higher education by providing financial assistance and guidance that empowers students to achieve their academic goals. We deliver accurate, timely, and resource-focused aid in compliance with federal, state, and institutional policies, while ensuring responsible stewardship of financial aid resources and scholarships to maximize student benefit and support informed financial decision-making.
+      </div>
+    </div>
+
+    <div class="option-card" data-id="3" onclick="selectOption(this)">
+      <div class="option-header">
+        <div class="radio-circle"></div>
+        <div class="option-label">Option 3 — Stewardship Emphasis</div>
+      </div>
+      <div class="option-text">
+        The Financial Aid Office ensures access to higher education by providing financial assistance and guidance that empowers students to achieve their academic goals. Through responsible stewardship of financial aid resources and scholarships, we deliver accurate, timely, and resource-focused aid that maximizes student benefit. We are committed to compliance with federal, state, and institutional policies and to supporting informed financial decision-making.
+      </div>
+    </div>
+
+    <div class="option-card" data-id="4" onclick="selectOption(this)">
+      <div class="option-header">
+        <div class="radio-circle"></div>
+        <div class="option-label">Suggest Additional Edits</div>
+      </div>
+      <div class="option-text">
+        None of the options above are quite right? Share your suggested changes or ideas below.
+      </div>
+      <textarea class="option-textarea" id="suggestionsInput" placeholder="Type your suggested edits here..." onclick="event.stopPropagation()"></textarea>
+    </div>
+
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" id="submitBtn" onclick="castVote()">Cast Vote</button>
+  </div>
+
+  <div class="footer">
+    One vote per person · Your vote is submitted via email
+    <br>
+    <span class="footer-vandal">Go Vandals</span>
+  </div>
+</div>
+
+<script>
+  var selectedOption = null;
+
+  var statements = {
+    '1': 'The Financial Aid Office ensures access to higher education by providing financial assistance and guidance that enables students to complete their degrees. We deliver accurate financial aid award offers, that are compliant with federal, state, and institutional policies, while being mindful of stewardship, and empowering informed financial decision-making.',
+    '2': 'The Financial Aid Office ensures access to higher education by providing financial assistance and guidance that empowers students to achieve their academic goals. We deliver accurate, timely, and resource-focused aid in compliance with federal, state, and institutional policies, while ensuring responsible stewardship of financial aid resources and scholarships to maximize student benefit and support informed financial decision-making.',
+    '3': 'The Financial Aid Office ensures access to higher education by providing financial assistance and guidance that empowers students to achieve their academic goals. Through responsible stewardship of financial aid resources and scholarships, we deliver accurate, timely, and resource-focused aid that maximizes student benefit. We are committed to compliance with federal, state, and institutional policies and to supporting informed financial decision-making.'
+  };
+
+  var labels = {
+    '1': 'Option 1 - Concise & Direct',
+    '2': 'Option 2 - Balanced & Comprehensive',
+    '3': 'Option 3 - Stewardship Emphasis',
+    '4': 'Suggest Additional Edits'
+  };
+
+  function selectOption(card) {
+    var cards = document.querySelectorAll('.option-card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.remove('selected');
+    }
+    card.classList.add('selected');
+    selectedOption = card.getAttribute('data-id');
+    document.getElementById('submitBtn').classList.add('active');
+  }
+
+  function castVote() {
+    if (!selectedOption) return;
+
+    var choice = labels[selectedOption];
+    var recipient = 'jescusa@uidaho.edu';
+    var subject, body;
+
+    if (selectedOption === '4') {
+      var suggestions = document.getElementById('suggestionsInput').value.trim();
+      if (!suggestions) {
+        document.getElementById('suggestionsInput').style.borderColor = '#c44';
+        document.getElementById('suggestionsInput').setAttribute('placeholder', 'Please enter your suggestions before submitting...');
+        return;
+      }
+      subject = encodeURIComponent('Mission Statement Vote: Suggested Edits');
+      body = encodeURIComponent(
+        'Hi,\r\n\r\n' +
+        'I am submitting suggested edits for the Financial Aid Office mission statement.\r\n\r\n' +
+        '=======================================\r\n' +
+        '  MY VOTE:  Suggest Additional Edits\r\n' +
+        '=======================================\r\n\r\n' +
+        'My suggestions:\r\n' +
+        suggestions + '\r\n\r\n' +
+        'Thank you!'
+      );
+    } else {
+      var statement = statements[selectedOption];
+      subject = encodeURIComponent('Mission Statement Vote: ' + choice);
+      body = encodeURIComponent(
+        'Hi,\r\n\r\n' +
+        'I am casting my vote for the Financial Aid Office mission statement.\r\n\r\n' +
+        '=======================================\r\n' +
+        '  MY VOTE:  ' + choice + '\r\n' +
+        '=======================================\r\n\r\n' +
+        'Full statement:\r\n' +
+        '"' + statement + '"\r\n\r\n' +
+        'Thank you!'
+      );
+    }
+
+    window.location.href = 'mailto:' + recipient + '?subject=' + subject + '&body=' + body;
+
+    // Show success message
+    document.getElementById('successMsg').classList.add('visible');
+
+    // Disable further voting
+    var cards = document.querySelectorAll('.option-card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].style.pointerEvents = 'none';
+    }
+    var btn = document.getElementById('submitBtn');
+    btn.classList.remove('active');
+    btn.textContent = 'Vote Submitted';
+    btn.style.background = '#9A8B57';
+    btn.style.color = '#fff';
+    btn.style.pointerEvents = 'none';
+  }
+</script>
+
+</body>
+</html>
